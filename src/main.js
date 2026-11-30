@@ -84,7 +84,7 @@ async function render(revision) {
   const size = sizeInput.valueAsNumber;
   const validSize = sizeInput.validity.valid && Number.isInteger(size);
   sizeInput.setAttribute('aria-invalid', String(!validSize));
-  message('size-message', validSize ? 'Width and height · 128–4096 px' : 'Enter a whole number from 128 to 4096.', !validSize);
+  message('size-message', validSize ? '' : 'Enter a whole number from 128 to 4096.', !validSize);
 
   encodedUrl.textContent = destination || 'Enter a link to make your code.';
   const options = {
