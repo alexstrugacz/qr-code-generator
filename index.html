@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Make a custom QR code that points directly to your link. Download it as a PNG or SVG.">
+    <meta name="theme-color" content="#f6f4ee">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>QR Code Generator</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <span class="wordmark"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> QR Code Generator</span>
+        <span class="privacy-note"><span class="status-dot" aria-hidden="true"></span> Runs on your device</span>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="intro">
+        <h1>Make a QR code.</h1>
+        <p>Style it, download it, and share it. Every code points straight to your link.</p>
+      </div>
+
+      <div class="workspace">
+        <form class="panel editor" id="editor" novalidate>
+          <div class="field link-field">
+            <label for="destination">Website URL</label>
+            <div class="link-input">
+              <span class="link-icon" aria-hidden="true"></span>
+              <input id="destination" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="https://example.com" aria-describedby="url-message">
+            </div>
+            <div class="link-help">
+              <p class="field-message" id="url-message" aria-live="polite"></p>
+              <button class="text-button" type="button" id="example">Try an example</button>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>Pattern</legend>
+            <div class="patterns">
+              <label class="pattern-option">
+                <input type="radio" name="pattern" value="square" checked>
+                <span><i class="pattern-icon square" aria-hidden="true"></i> Square</span>
+              </label>
+              <label class="pattern-option">
+                <input type="radio" name="pattern" value="rounded">
+                <span><i class="pattern-icon rounded" aria-hidden="true"></i> Rounded</span>
+              </label>
+              <label class="pattern-option">
+                <input type="radio" name="pattern" value="dots">
+                <span><i class="pattern-icon dots" aria-hidden="true"></i> Dots</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Colors</legend>
+            <div class="colors">
+              <label class="color-option">
+                <input type="color" id="foreground" value="#000000">
+                <span>Foreground <output id="foreground-value" for="foreground">#000000</output></span>
+              </label>
+              <label class="color-option">
+                <input type="color" id="background" value="#ffffff">
+                <span>Background <output id="background-value" for="background">#FFFFFF</output></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field logo-field">
+            <label for="logo">Center logo <span class="optional">Optional</span></label>
+            <div class="logo-picker">
+              <input id="logo" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="logo-message">
+              <label class="file-button" for="logo"><span aria-hidden="true">↑</span> Choose image</label>
+              <span class="logo-name" id="logo-name">PNG, JPEG, or WebP</span>
+              <button type="button" class="text-button" id="remove-logo" hidden>Remove</button>
+            </div>
+            <p id="logo-message" class="field-message" aria-live="polite"></p>
+          </div>
+
+          <div class="field size-field">
+            <label for="export-size">Export size</label>
+            <div class="size-control">
+              <input id="export-size" type="number" inputmode="numeric" value="1200" min="128" max="4096" step="1" required aria-describedby="size-message">
+              <span aria-hidden="true">px</span>
+            </div>
+            <p id="size-message" class="field-message" aria-live="polite">Width and height · 128–4096 px</p>
+          </div>
+        </form>
+
+        <section class="panel preview" aria-labelledby="preview-title">
+          <div class="preview-header">
+            <h2 id="preview-title">Live preview</h2>
+            <span class="preview-status" id="preview-status" data-state="sample" aria-live="polite">Example</span>
+          </div>
+          <div class="preview-stage">
+            <div class="code-frame">
+              <img id="qr-image" alt="Example QR code" hidden>
+            </div>
+          </div>
+          <div class="preview-details">
+            <p class="destination-label">Encoded URL</p>
+            <p id="encoded-url">Enter a link to make your code.</p>
+            <p id="scan-message" class="field-message" aria-live="polite"></p>
+          </div>
+          <div class="download-buttons">
+            <button type="button" class="download primary" id="download-png" disabled><span aria-hidden="true">↓</span> Download PNG</button>
+            <button type="button" class="download" id="download-svg" disabled><span aria-hidden="true">↓</span> Download SVG</button>
+          </div>
+          <p id="download-message" class="field-message" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
